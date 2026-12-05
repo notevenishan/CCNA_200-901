@@ -1,0 +1,363 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Night (default): deep navy, pale-blue ink, sky accent */
+:root {
+  --paper: #030710;
+  --panel: #08101d;
+  --sunk: #050b16;
+  --hair: #16233a;
+  --hair-strong: #263a58;
+  --ink: #e6f4ff;
+  --ink-2: #9fb6cc;
+  --ink-3: #5f7894;
+  --teal: #7fc8ff;
+  --teal-ink: #7fc8ff;
+  --teal-wash: rgba(127, 200, 255, 0.08);
+  --cta: #e6f4ff;
+  --cta-ink: #030710;
+  --on: #030710;
+  --amber: #f5b454;
+  --amber-ink: #f5b454;
+  --amber-wash: rgba(245, 180, 84, 0.08);
+  --emerald: #5fe0a4;
+  --emerald-wash: rgba(95, 224, 164, 0.09);
+  --danger: #ff8383;
+  --danger-wash: rgba(255, 131, 131, 0.09);
+  --plate: #040912;
+  --plate-ink: #d6e9fb;
+  --plate-hair: #16233a;
+  --grid: rgba(127, 200, 255, 0.045);
+  --glow: rgba(127, 200, 255, 0.12);
+  --d1: #5eead4;
+  --d2: #7fc8ff;
+  --d3: #9aaeff;
+  --d4: #ffb38a;
+  --d5: #8be3a8;
+  --d6: #d9aef2;
+  --lift: 0 0 0 1px rgba(127, 200, 255, 0.02), 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+/* Day: LangChain-style pale blue paper */
+[data-theme="light"] {
+  --paper: #f0f7ff;
+  --panel: #ffffff;
+  --sunk: #e7f1fc;
+  --hair: #d3e2f2;
+  --hair-strong: #b4cbe3;
+  --ink: #030710;
+  --ink-2: #3a4d66;
+  --ink-3: #6a7f98;
+  --teal: #0b6bcb;
+  --teal-ink: #0b62b8;
+  --teal-wash: rgba(11, 107, 203, 0.07);
+  --cta: #030710;
+  --cta-ink: #e6f4ff;
+  --on: #ffffff;
+  --amber: #c2690a;
+  --amber-ink: #a35607;
+  --amber-wash: rgba(217, 119, 6, 0.08);
+  --emerald: #0d8a5a;
+  --emerald-wash: rgba(5, 150, 105, 0.08);
+  --danger: #c4321f;
+  --danger-wash: rgba(196, 50, 31, 0.07);
+  --plate: #030710;
+  --plate-ink: #d6e9fb;
+  --plate-hair: #16233a;
+  --grid: rgba(3, 7, 16, 0.05);
+  --glow: rgba(11, 107, 203, 0.08);
+  --d1: #0b7a75;
+  --d2: #0a74c2;
+  --d3: #3559b8;
+  --d4: #b5522b;
+  --d5: #2f7d34;
+  --d6: #7a4f99;
+  --lift: 0 1px 0 rgba(3, 7, 16, 0.03), 0 10px 28px -16px rgba(11, 60, 120, 0.25);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-sunk: var(--sunk);
+  --color-hair: var(--hair);
+  --color-hair-strong: var(--hair-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-teal: var(--teal);
+  --color-teal-ink: var(--teal-ink);
+  --color-teal-wash: var(--teal-wash);
+  --color-cta: var(--cta);
+  --color-cta-ink: var(--cta-ink);
+  --color-on: var(--on);
+  --color-amber: var(--amber);
+  --color-amber-ink: var(--amber-ink);
+  --color-amber-wash: var(--amber-wash);
+  --color-emerald: var(--emerald);
+  --color-emerald-wash: var(--emerald-wash);
+  --color-danger: var(--danger);
+  --color-danger-wash: var(--danger-wash);
+  --color-plate: var(--plate);
+  --color-plate-ink: var(--plate-ink);
+  --color-plate-hair: var(--plate-hair);
+  --font-display: "Geist Variable", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Geist Variable", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--teal) 30%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hair-strong) transparent;
+}
+
+@layer components {
+/* large, light headings with tight tracking */
+.display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+/* soft sky glow behind hero areas */
+.glow {
+  background-image: radial-gradient(closest-side at 72% 45%, var(--glow), transparent);
+}
+
+/* domain ink: set --dc on an element (style={{ "--dc": "var(--d2)" }}) */
+.dc-text {
+  color: var(--dc);
+}
+.dc-bg {
+  background-color: var(--dc);
+}
+.dc-border {
+  border-color: var(--dc);
+}
+.dc-wash {
+  background-color: color-mix(in srgb, var(--dc) 7%, var(--panel));
+}
+.dc-wash-strong {
+  background-color: color-mix(in srgb, var(--dc) 16%, transparent);
+}
+.dc-track {
+  background-color: color-mix(in srgb, var(--dc) 16%, transparent);
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  box-shadow: var(--lift);
+}
+a.card,
+button.card {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+a.card:hover,
+button.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--hair-strong);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  padding: 0.5rem 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    opacity 0.15s ease;
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.btn-primary {
+  background: var(--cta);
+  color: var(--cta-ink);
+}
+.btn-primary:not(:disabled):hover {
+  opacity: 0.88;
+}
+.btn-secondary {
+  border-color: var(--hair-strong);
+  color: var(--ink);
+}
+.btn-secondary:not(:disabled):hover {
+  border-color: var(--ink-3);
+  background: var(--teal-wash);
+}
+.btn-ghost {
+  color: var(--ink-2);
+}
+.btn-ghost:not(:disabled):hover {
+  color: var(--ink);
+  background: var(--teal-wash);
+}
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-in {
+  animation: page-in 0.35s ease-out both;
+}
+
+@layer components {
+/* drafting-dot grid behind ASCII diagrams */
+.drafting {
+  background-color: var(--panel);
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* reading column */
+.prose-manual {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.72;
+  color: var(--ink-2);
+}
+.prose-manual strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.prose-manual code.inl,
+.ui code.inl {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.1em 0.38em;
+  border: 1px solid var(--hair);
+  border-radius: 5px;
+  background: var(--sunk);
+  color: var(--ink);
+  white-space: break-spaces;
+}
+.prose-manual a {
+  color: var(--teal-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+}
+
+/* syntax colours on navy plates */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-section {
+  color: #7fc8ff;
+}
+.hljs-string,
+.hljs-attr .hljs-string {
+  color: #9ee6c4;
+}
+.hljs-number,
+.hljs-literal {
+  color: #ffc48a;
+}
+.hljs-comment {
+  color: #4f647d;
+  font-style: italic;
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-name,
+.hljs-symbol {
+  color: #b8d7ff;
+}
+.hljs-title,
+.hljs-title.function_,
+.hljs-title.class_ {
+  color: #e6f4ff;
+  font-weight: 600;
+}
+.hljs-built_in,
+.hljs-type,
+.hljs-variable,
+.hljs-template-variable {
+  color: #8fb8ff;
+}
+.hljs-meta,
+.hljs-meta .hljs-keyword {
+  color: #f0b98a;
+}
+.hljs-tag {
+  color: #6f86a3;
+}
+.hljs-addition {
+  color: #8be3a8;
+  background: rgba(95, 224, 164, 0.12);
+  display: inline-block;
+  width: 100%;
+}
+.hljs-deletion {
+  color: #ff9d9d;
+  background: rgba(255, 131, 131, 0.12);
+  display: inline-block;
+  width: 100%;
+}
+.hljs-params {
+  color: var(--plate-ink);
+}
+
+@keyframes drain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+.drain {
+  transform-origin: left;
+  animation: drain linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
