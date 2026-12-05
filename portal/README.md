@@ -17,6 +17,7 @@ npm run dev                                    # http://localhost:5173
 | --- | --- |
 | `npm run dev` | Dev server with live reload when the notes change |
 | `npm run build` | Content audit, then typecheck, then a static build in `dist/` (open over any static server) |
+| `npm run deploy` | Builds, then publishes `dist/` to the `gh-pages` branch. The live site is [wwwin-github.cisco.com/pages/ikataria/CCNA_200-901](https://wwwin-github.cisco.com/pages/ikataria/CCNA_200-901/). |
 | `npm run audit:content` | Re-parses the notes and fails if any heading, code block, table row or list item is missing. Also checks that every drill item links to a real section. |
 
 ## How content flows

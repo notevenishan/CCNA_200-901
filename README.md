@@ -1,5 +1,9 @@
 # CCNA Automation (200-901 CCNAAUTO v1.1) – Simplified Study Notes
 
+Concise, domain-wise study notes for the Cisco CCNA Automation exam, plus an interactive study portal built from them. The portal has a chapter reader with readiness tracking, exam-style drills (flash cards, fill-in-the-blank, drag-and-drop, exhibit reading), answer-key errata and a last-day cram sheet.
+
+**[Open the study portal →](https://wwwin-github.cisco.com/pages/ikataria/CCNA_200-901/)**
+
 These notes are built from three sources:
 
 - The official exam topics, [200-901 CCNAAUTO v1.1](https://learningnetwork.cisco.com/s/ccnaauto-exam-topics).
