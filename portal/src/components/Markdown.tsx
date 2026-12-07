@@ -166,8 +166,6 @@ export function Table({ head, rows, compact = false }: { head: Inline[][]; rows:
 }
 
 export interface BlockHooks {
-  /** Wrap list items of a given list (used for errata callouts). */
-  listItem?: (item: Block[], index: number) => ReactNode | null;
   table?: (b: Extract<Block, { t: "table" }>, index: number) => ReactNode | null;
 }
 
@@ -206,15 +204,6 @@ export function Blocks({ blocks, hooks, compact = false }: { blocks: Block[]; ho
           }
           case "list": {
             const Tag = b.ordered ? "ol" : "ul";
-            const custom = hooks?.listItem ? b.items.map((it, j) => hooks.listItem!(it, j)) : null;
-            if (custom && custom.every(Boolean))
-              return (
-                <div key={i} className="my-4 space-y-3">
-                  {custom.map((c, j) => (
-                    <Fragment key={j}>{c}</Fragment>
-                  ))}
-                </div>
-              );
             return (
               <Tag
                 key={i}

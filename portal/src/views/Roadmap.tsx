@@ -58,7 +58,7 @@ export function Roadmap({ focus }: { focus?: string }) {
 
       <ol id={plan.id} className="mt-6 grid gap-4 lg:grid-cols-3">
         {roadmap.map((w, wi) => {
-          const tasks = wi === 2 ? [...w.tasks, { id: "w3-mock", text: "After each full practice test, review misses in Read the exhibit and Traps & errata." }] : w.tasks;
+          const tasks = wi === 2 ? [...w.tasks, { id: "w3-mock", text: "After each full practice test, review misses with Retry missed in Practice dumps." }] : w.tasks;
           const wDone = tasks.filter((t) => done[t.id]).length;
           return (
             <li key={w.id} className="card flex flex-col overflow-hidden">

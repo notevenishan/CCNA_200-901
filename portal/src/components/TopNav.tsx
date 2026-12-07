@@ -1,10 +1,22 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, Menu, Moon, PanelRight, Search, Sun, X } from "lucide-react";
-import { data, domainMastery, domains, readiness } from "../data/study";
+import { domainMastery, domains, readiness } from "../data/study";
+import { dumpsMeta } from "../data/dumps";
+import { BRAND } from "../lib/brand";
 import { drillModes } from "../data/modes";
 import { setTheme, useApp } from "../lib/store";
 import { href, useRoute } from "../lib/route";
 import { domainStyle, Kbd } from "./ui";
+
+export function BrandMark() {
+  return (
+    <span className="grid h-7 w-7 grid-cols-3 place-items-center gap-[2px] rounded-[6px] border border-hair-strong p-[5px]" aria-hidden>
+      {Array.from({ length: 9 }, (_, i) => (
+        <span key={i} className={`h-[3px] w-[3px] rounded-full ${[1, 3, 4, 5, 7].includes(i) ? "bg-teal" : "bg-ink-3/60"}`} />
+      ))}
+    </span>
+  );
+}
 
 function useOutside(open: boolean, close: () => void) {
   const ref = useRef<HTMLDivElement>(null);
@@ -89,7 +101,7 @@ function Dropdown({ label, active, children, width }: { label: string; active: b
 
 function NavLink({ to, active, children }: { to: string; active: boolean; children: ReactNode }) {
   return (
-    <a href={to} className={`rounded-[6px] px-3 py-1.5 font-mono text-[13px] transition-colors ${active ? "text-ink" : "text-ink-2 hover:text-ink"}`}>
+    <a href={to} onClick={() => window.location.hash === to && window.dispatchEvent(new Event("dumps:home"))} className={`rounded-[6px] px-3 py-1.5 font-mono text-[13px] transition-colors ${active ? "text-ink" : "text-ink-2 hover:text-ink"}`}>
       {children}
     </a>
   );
@@ -108,12 +120,8 @@ export function TopNav({ onPalette, onRef }: { onPalette: () => void; onRef: () 
     <div className="sticky top-0 z-30 px-3 pt-3 sm:px-6">
       <nav className="mx-auto flex h-14 max-w-[1240px] items-center gap-2 rounded-[10px] border border-hair bg-paper/80 px-3 backdrop-blur-md">
         <a href={href("bench")} className="flex items-center gap-2.5 pr-3 pl-1">
-          <span className="grid h-7 w-7 grid-cols-3 place-items-center gap-[2px] rounded-[6px] border border-hair-strong p-[5px]" aria-hidden>
-            {Array.from({ length: 9 }, (_, i) => (
-              <span key={i} className={`h-[3px] w-[3px] rounded-full ${[0, 4, 8, 2, 6].includes(i) ? "bg-teal" : "bg-ink-3/60"}`} />
-            ))}
-          </span>
-          <span className="text-[15px] font-medium tracking-[-0.01em] whitespace-nowrap text-ink">Field Manual</span>
+          <BrandMark />
+          <span className="text-[15px] font-medium tracking-[-0.01em] whitespace-nowrap text-ink">{BRAND}</span>
           <span className="hidden font-mono text-[11.5px] text-ink-3 sm:inline">200-901</span>
         </a>
 
@@ -124,8 +132,8 @@ export function TopNav({ onPalette, onRef }: { onPalette: () => void; onRef: () 
           <Dropdown label="Practice" active={view === "drill"} width="w-[520px]">
             {(close) => <PracticeList onPick={close} />}
           </Dropdown>
-          <NavLink to={href("errata")} active={view === "errata"}>
-            Traps <span className="text-amber">{data.errata.length}</span>
+          <NavLink to={href("dumps")} active={view === "dumps"}>
+            Practice dumps <span className="text-teal-ink">{dumpsMeta.total}</span>
           </NavLink>
           <NavLink to={href("cram")} active={view === "cram"}>
             Cram sheet
@@ -160,7 +168,7 @@ export function TopNav({ onPalette, onRef }: { onPalette: () => void; onRef: () 
         <div data-modal-open className="fixed inset-0 z-50 overflow-y-auto bg-paper/95 px-4 pt-4 pb-10 backdrop-blur-md lg:hidden">
           <div className="mx-auto max-w-[640px]">
             <div className="flex items-center justify-between">
-              <span className="text-[15px] font-medium">Field Manual</span>
+              <span className="text-[15px] font-medium">{BRAND}</span>
               <button type="button" onClick={() => setMenu(false)} className={icon} aria-label="Close menu">
                 <X size={18} />
               </button>
@@ -172,11 +180,11 @@ export function TopNav({ onPalette, onRef }: { onPalette: () => void; onRef: () 
             <div className="mt-6 grid gap-1 font-mono text-[14px]">
               {[
                 ["Home", "bench"],
-                ["Traps & errata", "errata"],
+                ["Practice dumps", "dumps"],
                 ["Cram sheet", "cram"],
                 ["Study plan", "roadmap"],
               ].map(([l, to]) => (
-                <a key={to} href={href(to)} onClick={() => setMenu(false)} className="rounded-[8px] p-3 text-ink-2 hover:bg-teal-wash hover:text-ink">
+                <a key={to} href={href(to)} onClick={() => (setMenu(false), window.location.hash === href(to) && window.dispatchEvent(new Event("dumps:home")))} className="rounded-[8px] p-3 text-ink-2 hover:bg-teal-wash hover:text-ink">
                   {l}
                 </a>
               ))}

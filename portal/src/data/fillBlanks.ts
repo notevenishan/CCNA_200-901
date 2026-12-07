@@ -10,7 +10,6 @@ export interface FillBlank {
   answers: string[];
   distractors: string[];
   explain: string;
-  errata?: string;
 }
 
 export const fillBlanks: FillBlank[] = [
@@ -252,8 +251,7 @@ blades = handle.query_classid("computeBlade")
 handle.logout()`,
     answers: ["from", "import", "443", "True", "login"],
     distractors: ['"443"', '"True"', "include", "connect", "require"],
-    explain: "You cannot `import` a class directly: `import ucsmsdk.ucshandle.UcsHandle` is invalid. `port` is an int and `secure` is a bool. This is the trap behind Q60, Q73 and Q129.",
-    errata: "Q60",
+    explain: "You cannot `import` a class directly: `import ucsmsdk.ucshandle.UcsHandle` is invalid. `port` is an int and `secure` is a bool.",
   },
   {
     id: "fb-dockerfile",
@@ -312,8 +310,7 @@ if __name__ == "__main__":
     unittest.[[5]]()`,
     answers: ["TestCase", "test_add", "assertEqual", "assertTrue", "assertRaises", "main"],
     distractors: ["Test", "check_add", "assertSame", "expect", "run"],
-    explain: "Test methods must start with `test_`. A function that returns True is checked with `assertTrue`, and `assertRaises` only checks for exceptions (the trap in Q110).",
-    errata: "Q110",
+    explain: "Test methods must start with `test_`. A function that returns True is checked with `assertTrue`, and `assertRaises` only checks for exceptions.",
   },
   {
     id: "fb-bash",

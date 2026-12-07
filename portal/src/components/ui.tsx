@@ -1,8 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { TriangleAlert } from "lucide-react";
-import { data, domainMastery, domains } from "../data/study";
-import { errataLinks } from "../data/traps";
-import { href } from "../lib/route";
+import { domainMastery, domains } from "../data/study";
 
 export const domainStyle = (n: number) => ({ "--dc": `var(--d${n})` }) as CSSProperties;
 
@@ -166,28 +163,6 @@ export function ReadinessRing({ sections, size = 168, stroke = 14 }: { sections:
         ready
       </text>
     </svg>
-  );
-}
-
-/** Errata parsed from the Markdown whose link points at a given section. */
-export function errataForSection(sectionId: string) {
-  return data.errata.filter((e) => errataLinks.some((l) => l.sectionId === sectionId && l.test.test(e.text)));
-}
-
-export function errataForPattern(qText: string) {
-  return data.errata.filter((e) => errataLinks.some((l) => l.patternMatch?.test(qText) && l.test.test(e.text)));
-}
-
-export function ErrataBadge({ label, q, title }: { label: string; q?: string; title?: string }) {
-  return (
-    <a
-      href={href("errata", { q })}
-      title={title ?? "Answer-key warning: open in Traps & errata"}
-      className="inline-flex items-center gap-1 rounded-full border border-amber/50 bg-amber-wash px-2 py-[1px] text-[12px] font-medium text-amber-ink hover:border-amber"
-    >
-      <TriangleAlert size={12} strokeWidth={2.2} />
-      {label}
-    </a>
   );
 }
 

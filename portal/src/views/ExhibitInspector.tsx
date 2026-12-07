@@ -6,7 +6,7 @@ import { go, sectionHref } from "../lib/route";
 import { drillKeys } from "../lib/util";
 import { CodeBlock, Ticked } from "../components/Markdown";
 import { DomainFilter, DrillFrame, K, KeyLegend } from "../components/DrillFrame";
-import { Button, domainStyle, DomainTag, ErrataBadge, Meter, Segmented } from "../components/ui";
+import { Button, domainStyle, DomainTag, Meter, Segmented } from "../components/ui";
 
 const READ_SECONDS = 10;
 
@@ -105,7 +105,6 @@ export function ExhibitInspector({ domain }: { domain: number }) {
               <div className="flex flex-wrap items-center gap-2">
                 <DomainTag n={ex.domain} />
                 <span className="rounded-full bg-sunk px-2 py-[1px] text-[12px] font-medium text-ink-2">{ex.kind}</span>
-                {ex.errata && phase === "answered" && <ErrataBadge label={`Practice key is wrong: ${ex.errata}`} q={ex.errata} />}
                 {results[ex.id] && <span className={`text-[12.5px] ${results[ex.id].last ? "text-emerald" : "text-amber-ink"}`}>{results[ex.id].last ? "Right last time" : "Missed last time"}</span>}
               </div>
               <div className="mt-4 text-[14px] font-medium text-ink">Refer to the exhibit.</div>

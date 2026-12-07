@@ -28,7 +28,7 @@ export const drillModes: DrillMode[] = [
     id: "fill",
     title: "Fill in the blank",
     examType: "Code and CLI completion",
-    description: "Complete requests, cURL, RESTCONF, Dockerfile, Ansible and Git from a token bank with look-alike traps.",
+    description: "Complete requests, cURL, RESTCONF, Dockerfile, Ansible and Git from a token bank with look-alike distractors.",
     count: `${fillBlanks.length} exercises`,
     icon: TextCursorInput,
     prefix: "fb-",

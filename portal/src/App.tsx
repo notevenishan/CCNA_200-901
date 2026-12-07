@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { TopNav } from "./components/TopNav";
 import { QuickRefDrawer } from "./components/QuickRefDrawer";
 import { CommandPalette } from "./components/CommandPalette";
@@ -9,9 +9,11 @@ import { FlashDrill } from "./views/FlashDrill";
 import { FillBlank } from "./views/FillBlank";
 import { Matcher } from "./views/Matcher";
 import { ExhibitInspector } from "./views/ExhibitInspector";
-import { Errata } from "./views/Errata";
 import { Cram } from "./views/Cram";
 import { Roadmap } from "./views/Roadmap";
+import { Footer } from "./components/Footer";
+
+const Dumps = lazy(() => import("./views/Dumps").then((m) => ({ default: m.Dumps })));
 import { useRoute } from "./lib/route";
 import { isTypingTarget } from "./lib/util";
 
@@ -31,10 +33,12 @@ function View() {
       if (arg === "match") return <Matcher setId={params.get("set") ?? undefined} />;
       if (arg === "exhibit") return <ExhibitInspector domain={domain} />;
       return <DrillHub />;
-    case "errata": {
-      const kind = params.get("kind");
-      return <Errata domain={domain} q={params.get("q") ?? undefined} kind={kind === "errata" || kind === "traps" ? kind : "all"} />;
-    }
+    case "dumps":
+      return (
+        <Suspense fallback={<div className="mx-auto max-w-[1040px] px-8 pt-14 font-mono text-[13px] text-ink-3">Loading questions…</div>}>
+          <Dumps domain={domain} />
+        </Suspense>
+      );
     case "cram":
       return <Cram focus={params.get("s") ?? undefined} />;
     case "roadmap":
@@ -84,6 +88,7 @@ export function App() {
         <div key={routeKey} className="page-in pb-24">
           <View />
         </div>
+        <Footer />
       </main>
       <QuickRefDrawer open={refOpen} onClose={() => setRefOpen(false)} />
       <CommandPalette open={palette} onClose={() => setPalette(false)} />

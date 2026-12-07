@@ -6,7 +6,7 @@ import { go, sectionHref } from "../lib/route";
 import { drillKeys, shuffle } from "../lib/util";
 import { Ticked } from "../components/Markdown";
 import { DomainFilter, DrillFrame, K, KeyLegend } from "../components/DrillFrame";
-import { Button, domainStyle, DomainTag, ErrataBadge } from "../components/ui";
+import { Button, domainStyle, DomainTag } from "../components/ui";
 interface Token {
   key: number;
   text: string;
@@ -122,7 +122,6 @@ export function FillBlank({ domain, start }: { domain: number; start?: string })
               <span>
                 Exercise {idx + 1} of {list.length}
               </span>
-              {ex.errata && <ErrataBadge label={`Practice key is wrong: ${ex.errata}`} q={ex.errata} />}
               <a href={sectionHref(ex.sectionId)} className="ml-auto hover:text-teal-ink">
                 Review topic →
               </a>

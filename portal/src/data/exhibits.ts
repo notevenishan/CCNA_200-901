@@ -10,7 +10,6 @@ export interface Exhibit {
   options: string[];
   correct: number[];
   explain: string;
-  errata?: string;
 }
 
 export const exhibits: Exhibit[] = [
@@ -133,8 +132,7 @@ Content-Type: application/json
     question: "Which JSON is a valid instance of this node?",
     options: ['`{"IPPeer": "10.1.1.1"}`', '`{"IPPeer": ["10.1.1.1"]}`', '`{"IPPeer": "10.1.1.1 2001:db::1"}`', '`{"IPPeer": ["10.1.1.1", "2001:db::1"]}`'],
     correct: [0],
-    explain: "A leaf holds one value. A union only means that value may be IPv4 or IPv6. Only a leaf-list is encoded as a JSON array. The practice bank's key for Q117 wrongly marks the list form.",
-    errata: "Q117",
+    explain: "A leaf holds one value. A union only means that value may be IPv4 or IPv6. Only a leaf-list is encoded as a JSON array.",
   },
   {
     id: "ex-diff-old",
@@ -346,8 +344,7 @@ $ curl --insecure -X PATCH "https://ios-xe-mgmt:9443/restconf/data/Cisco-IOS-XE-
       '`from ucsmsdk.ucshandle import UcsHandle` then `UcsHandle("10.1.2.254", "admin", "password", port="443", secure=1)`',
     ],
     correct: [0],
-    explain: "You cannot `import` a class, so the second option fails (it's the one the practice key marks for Q60, Q73 and Q129). Match the documented types: `port` is an int and `secure` is a bool.",
-    errata: "Q60",
+    explain: "You cannot `import` a class, so the second option fails. Match the documented types: `port` is an int and `secure` is a bool.",
   },
   {
     id: "ex-docker-p",
@@ -444,8 +441,7 @@ Content-Type: text/html`,
       '`{"books": ["science", {"biology": "10.00"}, "math", {"calculus": "20.00"}]}`',
     ],
     correct: [0],
-    explain: "Nested elements become nested objects. An array cannot contain `key: value` pairs, which is why the option the practice key marks for Q33 and Q114 is invalid JSON.",
-    errata: "Q33",
+    explain: "Nested elements become nested objects. An array cannot contain `key: value` pairs, so the bracketed version is invalid JSON.",
   },
   {
     id: "ex-subnet-ping",

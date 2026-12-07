@@ -1,5 +1,5 @@
 {
-  "name": "ccnaauto-field-manual",
+  "name": "compass-ccna-automation",
   "version": "1.0.0",
   "private": true,
   "description": "Interactive study portal for Cisco CCNA Automation (200-901 CCNAAUTO v1.1), built from the Markdown notes in the parent folder.",

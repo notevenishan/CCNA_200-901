@@ -6,7 +6,7 @@ import { go, sectionHref } from "../lib/route";
 import { drillKeys, shuffle } from "../lib/util";
 import { InlineNodes } from "../components/Markdown";
 import { DomainFilter, DrillFrame, K, KeyLegend } from "../components/DrillFrame";
-import { Button, domainStyle, DomainTag, ErrataBadge, errataForPattern, Meter, Segmented } from "../components/ui";
+import { Button, domainStyle, DomainTag, Meter, Segmented } from "../components/ui";
 
 type Mode = "recall" | "mcq";
 
@@ -113,7 +113,6 @@ export function FlashDrill({ domain }: { domain: number }) {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  const errata = card ? errataForPattern(card.qText) : [];
   const past = card ? results[card.id] : undefined;
 
   return (
@@ -163,9 +162,6 @@ export function FlashDrill({ domain }: { domain: number }) {
               <div className="flex flex-wrap items-center gap-2">
                 <DomainTag n={card.domain} />
                 {past && <span className={`text-[12.5px] ${past.last ? "text-emerald" : "text-amber-ink"}`}>{past.last ? "You got this right last time" : "You missed this last time"}</span>}
-                {errata.map((e) => (
-                  <ErrataBadge key={e.id} label={`Practice key is wrong: ${e.qs.join(", ")}`} q={e.qs[0]} title={e.title} />
-                ))}
               </div>
               <p className="ui mt-4 font-display text-[24px] font-medium leading-snug text-ink">
                 <InlineNodes nodes={card.q} />

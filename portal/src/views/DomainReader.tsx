@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, TriangleAlert, Zap } from "lucide-react";
-import { checkable, data, domainByN, domainMastery, domains, SHORT_NAMES, type Section } from "../data/study";
-import { traps } from "../data/traps";
+import { ArrowLeft, ArrowRight, Check, Zap } from "lucide-react";
+import { checkable, data, domainByN, domainMastery, domains, SHORT_NAMES } from "../data/study";
 import { setSections, toggleSection, useApp } from "../lib/store";
 import { href } from "../lib/route";
 import { drillKeys } from "../lib/util";
-import { Blocks, Table, Ticked } from "../components/Markdown";
-import { domainStyle, ErrataBadge, errataForSection, Kbd, Meter } from "../components/ui";
+import { Blocks, Table } from "../components/Markdown";
+import { domainStyle, Kbd, Meter } from "../components/ui";
 
 function MasteredToggle({ id, checked }: { id: string; checked: boolean }) {
   return (
@@ -25,29 +24,6 @@ function MasteredToggle({ id, checked }: { id: string; checked: boolean }) {
   );
 }
 
-function ErrataList({ section }: { section: Section }) {
-  const items = data.errata.filter((e) => e.sectionId === section.id);
-  return (
-    <div className="my-4 space-y-3">
-      {items.map((e) => (
-        <div key={e.id} className="rounded-[8px] border border-amber/40 bg-amber-wash/70 px-5 py-4">
-          <div className="ui mb-1.5 flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-amber-ink">
-              <TriangleAlert size={13} /> Don't trust the practice key
-            </span>
-            {e.qs.map((q) => (
-              <ErrataBadge key={q} label={q} q={q} />
-            ))}
-          </div>
-          <div className="text-[16px]">
-            <Blocks blocks={e.blocks} compact />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export function DomainReader({ n, focus }: { n: number; focus?: string }) {
   const doc = domainByN(n);
   const sections = useApp((s) => s.sections);
@@ -57,7 +33,6 @@ export function DomainReader({ n, focus }: { n: number; focus?: string }) {
   const secs = doc.sections;
   const checkableIds = useMemo(() => checkable(doc).map((s) => s.id), [doc]);
   const patternsCount = data.patterns.filter((p) => p.domain === n).length;
-  const domainTraps = traps.filter((t) => t.domain === n);
 
   useEffect(() => {
     if (!focus) return;
@@ -160,8 +135,6 @@ export function DomainReader({ n, focus }: { n: number; focus?: string }) {
 
           {secs.map((s) => {
             const isCheckable = checkableIds.includes(s.id);
-            const linkedErrata = errataForSection(s.id);
-            const secTraps = domainTraps.filter((t) => t.sectionId === s.id);
             return (
               <section
                 key={s.id}
@@ -174,32 +147,12 @@ export function DomainReader({ n, focus }: { n: number; focus?: string }) {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <h2 className="flex items-baseline gap-3 text-[28px] leading-snug font-light tracking-[-0.02em] text-ink">
                     {s.num && <span className="dc-text font-mono text-[15px]">{s.num}</span>}
-                    <span className={s.kind === "errata" ? "text-amber-ink" : ""}>{s.title}</span>
+                    <span>{s.title}</span>
                   </h2>
                   {isCheckable && <MasteredToggle id={s.id} checked={!!sections[s.id]} />}
                 </div>
-                {(linkedErrata.length > 0 || secTraps.length > 0) && (
-                  <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                    {linkedErrata.map((e) => (
-                      <ErrataBadge key={e.id} label={`Practice key is wrong: ${e.qs.join(", ") || "note"}`} q={e.qs[0]} title={e.title} />
-                    ))}
-                    {secTraps.map((t) => (
-                      <a
-                        key={t.id}
-                        href={href("errata", { kind: "traps", domain: n })}
-                        className="ui inline-flex items-center gap-1 rounded-full border border-hair bg-panel px-2 py-[1px] text-[12px] text-ink-2 hover:border-hair-strong"
-                        title={t.body.replace(/`/g, "")}
-                      >
-                        Trap: <Ticked text={t.title} />
-                      </a>
-                    ))}
-                  </div>
-                )}
-
                 <div className="prose-manual mt-4">
-                  {s.kind === "errata" ? (
-                    <ErrataList section={s} />
-                  ) : s.kind === "patterns" ? (
+                  {s.kind === "patterns" ? (
                     <>
                       <p className="my-3 text-ink-2">How each question is usually phrased in the practice bank, and the answer to pick.</p>
                       <Blocks
@@ -273,7 +226,7 @@ export function DomainReader({ n, focus }: { n: number; focus?: string }) {
                         active ? "dc-border text-ink" : "border-transparent text-ink-3 hover:text-ink"
                       }`}
                     >
-                      <span className={`mt-[3px] grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border ${done ? "border-emerald bg-emerald text-on" : s.kind === "errata" ? "border-amber" : "border-hair-strong"}`}>
+                      <span className={`mt-[3px] grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border ${done ? "border-emerald bg-emerald text-on" : "border-hair-strong"}`}>
                         {done && <Check size={9} strokeWidth={3.5} />}
                       </span>
                       <span className={active ? "font-medium" : ""}>

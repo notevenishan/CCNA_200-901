@@ -4,7 +4,6 @@ import { fileURLToPath } from "node:url";
 import { buildStudyData } from "../src/content/parse.ts";
 import { fillBlanks } from "../src/data/fillBlanks.ts";
 import { exhibits } from "../src/data/exhibits.ts";
-import { errataLinks, traps } from "../src/data/traps.ts";
 
 const notesDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const data = buildStudyData((f) => fs.readFileSync(path.join(notesDir, f), "utf8"));
@@ -34,8 +33,6 @@ const sectionIds = new Set([...data.domains, data.readme, data.cram].flatMap((d)
 const refs: [string, string][] = [
   ...fillBlanks.map((f) => [f.id, f.sectionId] as [string, string]),
   ...exhibits.map((e) => [e.id, e.sectionId] as [string, string]),
-  ...traps.map((t) => [t.id, t.sectionId] as [string, string]),
-  ...errataLinks.map((l) => [String(l.test), l.sectionId] as [string, string]),
 ];
 for (const [id, sec] of refs) {
   if (!sectionIds.has(sec)) {
@@ -61,13 +58,16 @@ for (const e of exhibits) {
     console.error(`${e.id}: correct index out of range`);
   }
 }
-for (const e of data.errata) {
-  if (!errataLinks.some((l) => l.test.test(e.text))) {
+const dumps = JSON.parse(fs.readFileSync(new URL("../src/data/dumps.json", import.meta.url), "utf8")) as { id: number; type: string; options?: { correct: boolean }[]; targets?: unknown[] }[];
+for (const q of dumps) {
+  const n = (q.options ?? []).filter((o) => o.correct).length;
+  const ok = q.type === "dnd" ? !!q.targets?.length : q.type === "single" ? n === 1 : n >= 2;
+  if (!ok) {
     failed = true;
-    console.error(`Erratum "${e.title}" has no section link in src/data/traps.ts`);
+    console.error(`Dump Q${q.id}: invalid answer key for a ${q.type} question`);
   }
 }
-console.log(`Drill data: ${fillBlanks.length} fill-in-the-blank, ${exhibits.length} exhibits, ${traps.length} traps; all section references resolve.`);
+console.log(`Drill data: ${fillBlanks.length} fill-in-the-blank, ${exhibits.length} exhibits, ${dumps.length} practice dumps; all references resolve.`);
 
 const weightSum = data.domains.reduce((a, d) => a + d.weight, 0);
 if (weightSum !== 100) {
