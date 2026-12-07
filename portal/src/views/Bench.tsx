@@ -35,8 +35,8 @@ export function Bench() {
           <div className="font-mono text-[13px] text-teal-ink">
             {EXAM.cert} · {EXAM.code}
           </div>
-          <h1 className="display mt-5 text-[52px] text-ink sm:text-[76px]">Pass CCNA Automation</h1>
-          <p className="mt-5 text-[20px] leading-snug text-teal-ink">Six chapters, four exam-style drills, {dumpsMeta.total} practice dump questions and a last-day cram sheet.</p>
+          <h1 className="display mt-5 text-[52px] text-ink sm:text-[76px]">Study CCNA Automation</h1>
+          <p className="mt-5 text-[20px] leading-snug text-teal-ink">Six chapters, four exam-style drills, practice dump questions and a last-day cram sheet.</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a href={href(`domain/${next.n}`)} className="btn btn-primary">
               {ready === 0 ? "Start studying" : allDone ? "Review chapters" : "Continue studying"} <ArrowRight size={14} />
@@ -154,7 +154,7 @@ export function Bench() {
       <SectionTitle title="Before exam day" />
       <div className="grid gap-4 md:grid-cols-3">
         {[
-          { to: "dumps", icon: <ListChecks size={18} />, tone: "text-teal-ink", title: "Practice dumps", body: `${dumpsMeta.total} practice-bank questions, a 75-question mock exam and a retry list for misses.` },
+          { to: "dumps", icon: <ListChecks size={18} />, tone: "text-teal-ink", title: "Practice dumps", body: "Practice-bank questions, a 75-question mock exam and a retry list for misses." },
           { to: "cram", icon: <BookOpenText size={18} />, tone: "text-teal-ink", title: "Cram sheet", body: "Ports, codes, auth methods and product renames on one page." },
           { to: "roadmap", icon: <CalendarCheck size={18} />, tone: "text-emerald", title: "3-week plan", body: `${planDone} of ${planTasks.length} plan tasks done.` },
         ].map((c) => (

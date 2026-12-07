@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, Menu, Moon, PanelRight, Search, Sun, X } from "lucide-react";
 import { domainMastery, domains, readiness } from "../data/study";
-import { dumpsMeta } from "../data/dumps";
 import { BRAND } from "../lib/brand";
 import { drillModes } from "../data/modes";
 import { setTheme, useApp } from "../lib/store";
@@ -133,7 +132,7 @@ export function TopNav({ onPalette, onRef }: { onPalette: () => void; onRef: () 
             {(close) => <PracticeList onPick={close} />}
           </Dropdown>
           <NavLink to={href("dumps")} active={view === "dumps"}>
-            Practice dumps <span className="text-teal-ink">{dumpsMeta.total}</span>
+            Practice dumps
           </NavLink>
           <NavLink to={href("cram")} active={view === "cram"}>
             Cram sheet
