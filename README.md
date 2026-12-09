@@ -41,7 +41,7 @@ Each domain file has the same layout:
 
 The exam now uses the new product names, but most practice questions and docs still use the old ones. Know both.
 
-| New name (exam v1.1) | Old name (in dumps and docs) |
+| New name (exam v1.1) | Old name (in practice papers and docs) |
 | --- | --- |
 | Cisco Catalyst Center | Cisco DNA Center (DNAC); APIC-EM was the earlier version |
 | Cisco Catalyst SD-WAN Manager / Controller / Validator | vManage / vSmart / vBond (Viptela) |

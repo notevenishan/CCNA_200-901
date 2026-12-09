@@ -100,7 +100,7 @@ function Dropdown({ label, active, children, width }: { label: string; active: b
 
 function NavLink({ to, active, children }: { to: string; active: boolean; children: ReactNode }) {
   return (
-    <a href={to} onClick={() => window.location.hash === to && window.dispatchEvent(new Event("dumps:home"))} className={`rounded-[6px] px-3 py-1.5 font-mono text-[13px] transition-colors ${active ? "text-ink" : "text-ink-2 hover:text-ink"}`}>
+    <a href={to} onClick={() => window.location.hash === to && window.dispatchEvent(new Event("papers:home"))} className={`rounded-[6px] px-3 py-1.5 font-mono text-[13px] transition-colors ${active ? "text-ink" : "text-ink-2 hover:text-ink"}`}>
       {children}
     </a>
   );
@@ -131,8 +131,8 @@ export function TopNav({ onPalette, onRef }: { onPalette: () => void; onRef: () 
           <Dropdown label="Practice" active={view === "drill"} width="w-[520px]">
             {(close) => <PracticeList onPick={close} />}
           </Dropdown>
-          <NavLink to={href("dumps")} active={view === "dumps"}>
-            Practice dumps
+          <NavLink to={href("practice-papers")} active={view === "practice-papers"}>
+            Practice papers
           </NavLink>
           <NavLink to={href("cram")} active={view === "cram"}>
             Cram sheet
@@ -179,11 +179,11 @@ export function TopNav({ onPalette, onRef }: { onPalette: () => void; onRef: () 
             <div className="mt-6 grid gap-1 font-mono text-[14px]">
               {[
                 ["Home", "bench"],
-                ["Practice dumps", "dumps"],
+                ["Practice papers", "practice-papers"],
                 ["Cram sheet", "cram"],
                 ["Study plan", "roadmap"],
               ].map(([l, to]) => (
-                <a key={to} href={href(to)} onClick={() => (setMenu(false), window.location.hash === href(to) && window.dispatchEvent(new Event("dumps:home")))} className="rounded-[8px] p-3 text-ink-2 hover:bg-teal-wash hover:text-ink">
+                <a key={to} href={href(to)} onClick={() => (setMenu(false), window.location.hash === href(to) && window.dispatchEvent(new Event("papers:home")))} className="rounded-[8px] p-3 text-ink-2 hover:bg-teal-wash hover:text-ink">
                   {l}
                 </a>
               ))}

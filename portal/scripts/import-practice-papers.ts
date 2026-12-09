@@ -1,6 +1,6 @@
 // Imports the main practice bank (not the video set) from a local clone of
-// ikataria/ccna-200-901-practice into src/data/dumps.json.
-// Usage: node scripts/import-dumps.ts <path-to-clone>
+// ikataria/ccna-200-901-practice into src/data/practice-papers.json.
+// Usage: node scripts/import-practice-papers.ts <path-to-clone>
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -141,7 +141,7 @@ function exhibitLang(x: string) {
 const here = path.dirname(fileURLToPath(import.meta.url));
 const src = process.argv[2];
 if (!src) {
-  console.error("Usage: node scripts/import-dumps.ts <path-to-ccna-200-901-practice-clone>");
+  console.error("Usage: node scripts/import-practice-papers.ts <path-to-ccna-200-901-practice-clone>");
   process.exit(1);
 }
 const raw = fs.readFileSync(path.join(src, "questions.js"), "utf8");
@@ -184,9 +184,9 @@ const out = bank.questions
     return { ...base, type, options, ...(fix ? { fix } : {}) };
   });
 
-const dest = path.join(here, "../src/data/dumps.json");
+const dest = path.join(here, "../src/data/practice-papers.json");
 fs.writeFileSync(dest, JSON.stringify(out) + "\n");
 const perDomain: Record<number, number> = {};
 out.forEach((q) => (perDomain[q.domain] = (perDomain[q.domain] ?? 0) + 1));
-fs.writeFileSync(path.join(here, "../src/data/dumps-meta.json"), JSON.stringify({ total: out.length, perDomain }) + "\n");
+fs.writeFileSync(path.join(here, "../src/data/practice-papers-meta.json"), JSON.stringify({ total: out.length, perDomain }) + "\n");
 console.log(`Imported ${out.length} questions (${repaired} with repaired options, ${corrected} with corrected keys, ${DROPPED.size} dropped) -> ${path.relative(process.cwd(), dest)}`);

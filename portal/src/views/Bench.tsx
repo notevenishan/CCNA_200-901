@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight, BookOpenText, CalendarCheck, ListChecks } from "lucide-react";
 import { domainAccuracy, domainMastery, domains, EXAM, readiness, roadmap } from "../data/study";
 import { drillModes } from "../data/modes";
-import { dumpsMeta } from "../data/dumps";
+import { papersMeta } from "../data/practicePapers";
 import { useApp } from "../lib/store";
 import { href } from "../lib/route";
 import { pct } from "../lib/util";
@@ -36,13 +36,13 @@ export function Bench() {
             {EXAM.cert} · {EXAM.code}
           </div>
           <h1 className="display mt-5 text-[52px] text-ink sm:text-[76px]">Study CCNA Automation</h1>
-          <p className="mt-5 text-[20px] leading-snug text-teal-ink">Six chapters, four exam-style drills, practice dump questions and a last-day cram sheet.</p>
+          <p className="mt-5 text-[20px] leading-snug text-teal-ink">Six chapters, four exam-style drills, practice paper questions and a last-day cram sheet.</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a href={href(`domain/${next.n}`)} className="btn btn-primary">
               {ready === 0 ? "Start studying" : allDone ? "Review chapters" : "Continue studying"} <ArrowRight size={14} />
             </a>
-            <a href={href("dumps")} className="btn btn-secondary">
-              Practice dumps
+            <a href={href("practice-papers")} className="btn btn-secondary">
+              Practice papers
             </a>
           </div>
         </div>
@@ -98,7 +98,7 @@ export function Bench() {
         {domains.map((d) => {
           const m = domainMastery(d, sections);
           const acc = domainAccuracy(results, d.n);
-          const qCount = dumpsMeta.perDomain[d.n] ?? 0;
+          const qCount = papersMeta.perDomain[d.n] ?? 0;
           return (
             <article key={d.n} style={domainStyle(d.n)} className="card relative flex flex-col overflow-hidden p-6 transition-colors hover:border-hair-strong">
               <div className="flex items-start justify-between">
@@ -113,7 +113,7 @@ export function Bench() {
                   </span>
                   <span className="flex gap-3">
                     {acc.ratio !== null && <span>{pct(acc.ratio)} drills</span>}
-                    <a href={href("dumps", { domain: d.n })} className="hover:text-teal-ink">{qCount} questions</a>
+                    <a href={href("practice-papers", { domain: d.n })} className="hover:text-teal-ink">{qCount} questions</a>
                   </span>
                 </div>
                 <Meter value={m.ratio} n={d.n} className="h-1" />
@@ -154,7 +154,7 @@ export function Bench() {
       <SectionTitle title="Before exam day" />
       <div className="grid gap-4 md:grid-cols-3">
         {[
-          { to: "dumps", icon: <ListChecks size={18} />, tone: "text-teal-ink", title: "Practice dumps", body: "Practice-bank questions, a 75-question mock exam and a retry list for misses." },
+          { to: "practice-papers", icon: <ListChecks size={18} />, tone: "text-teal-ink", title: "Practice papers", body: "Practice-bank questions, a 75-question mock exam and a retry list for misses." },
           { to: "cram", icon: <BookOpenText size={18} />, tone: "text-teal-ink", title: "Cram sheet", body: "Ports, codes, auth methods and product renames on one page." },
           { to: "roadmap", icon: <CalendarCheck size={18} />, tone: "text-emerald", title: "3-week plan", body: `${planDone} of ${planTasks.length} plan tasks done.` },
         ].map((c) => (

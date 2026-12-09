@@ -13,7 +13,7 @@ import { Cram } from "./views/Cram";
 import { Roadmap } from "./views/Roadmap";
 import { Footer } from "./components/Footer";
 
-const Dumps = lazy(() => import("./views/Dumps").then((m) => ({ default: m.Dumps })));
+const PracticePapers = lazy(() => import("./views/PracticePapers").then((m) => ({ default: m.PracticePapers })));
 import { useRoute } from "./lib/route";
 import { isTypingTarget } from "./lib/util";
 
@@ -33,10 +33,10 @@ function View() {
       if (arg === "match") return <Matcher setId={params.get("set") ?? undefined} />;
       if (arg === "exhibit") return <ExhibitInspector domain={domain} />;
       return <DrillHub />;
-    case "dumps":
+    case "practice-papers":
       return (
         <Suspense fallback={<div className="mx-auto max-w-[1040px] px-8 pt-14 font-mono text-[13px] text-ink-3">Loading questions…</div>}>
-          <Dumps domain={domain} />
+          <PracticePapers domain={domain} />
         </Suspense>
       );
     case "cram":

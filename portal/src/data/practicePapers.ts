@@ -1,25 +1,25 @@
-import meta from "./dumps-meta.json";
+import meta from "./practice-papers-meta.json";
 
-export interface DumpSpan {
+export interface PaperSpan {
   code: boolean;
   text: string;
 }
 
-export interface DumpOption {
+export interface PaperOption {
   text: string;
   correct: boolean;
   code?: boolean;
 }
 
-export interface DumpQ {
+export interface PaperQ {
   id: number;
   domain: number;
   type: "single" | "multi" | "dnd";
-  prompt: { kind: "p" | "pre"; spans: DumpSpan[] }[];
+  prompt: { kind: "p" | "pre"; spans: PaperSpan[] }[];
   exhibit?: string;
   exhibitLang?: string;
   group?: number;
-  options?: DumpOption[];
+  options?: PaperOption[];
   /** Short explanation shown after answering, for questions whose key was fixed. */
   fix?: string;
   chips?: { id: string; text: string }[];
@@ -27,16 +27,16 @@ export interface DumpQ {
   codeChips?: boolean;
 }
 
-export type DumpAnswer = { choice: number[] } | { placed: Record<string, string> };
+export type PaperAnswer = { choice: number[] } | { placed: Record<string, string> };
 
-export const dumpsMeta = meta as { total: number; perDomain: Record<string, number> };
+export const papersMeta = meta as { total: number; perDomain: Record<string, number> };
 
 /** Questions per domain in a 75-question mock, following the published weights. */
 export const MOCK_PLAN: Record<number, number> = { 1: 12, 2: 15, 3: 11, 4: 11, 5: 15, 6: 11 };
 
-export const resultId = (q: DumpQ) => `q-${q.id}`;
+export const resultId = (q: PaperQ) => `q-${q.id}`;
 
-export function isAnswered(q: DumpQ, a: DumpAnswer | undefined) {
+export function isAnswered(q: PaperQ, a: PaperAnswer | undefined) {
   if (!a) return false;
   if (q.type === "dnd") {
     const placed = "placed" in a ? a.placed : {};
@@ -46,7 +46,7 @@ export function isAnswered(q: DumpQ, a: DumpAnswer | undefined) {
   return choice.length === (q.options ?? []).filter((o) => o.correct).length;
 }
 
-export function isCorrect(q: DumpQ, a: DumpAnswer | undefined) {
+export function isCorrect(q: PaperQ, a: PaperAnswer | undefined) {
   if (!a) return false;
   if (q.type === "dnd") {
     const placed = "placed" in a ? a.placed : {};
@@ -65,7 +65,7 @@ export function isCorrect(q: DumpQ, a: DumpAnswer | undefined) {
   return choice.length === want.length && want.every((i) => choice.includes(i));
 }
 
-export function typeLabel(q: DumpQ) {
+export function typeLabel(q: PaperQ) {
   if (q.type === "dnd") return "Drag and drop";
   const n = (q.options ?? []).filter((o) => o.correct).length;
   return n > 1 ? `Choose ${n}` : "Choose one";

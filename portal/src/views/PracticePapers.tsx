@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Flag, GripVertical, RotateCcw } from "lucide-react";
-import bank from "../data/dumps.json";
+import bank from "../data/practice-papers.json";
 import { domainByN, domains } from "../data/study";
-import { isAnswered, isCorrect, MOCK_PLAN, resultId, typeLabel, type DumpAnswer, type DumpQ } from "../data/dumps";
+import { isAnswered, isCorrect, MOCK_PLAN, resultId, typeLabel, type PaperAnswer, type PaperQ } from "../data/practicePapers";
 import { recordResult, useApp } from "../lib/store";
 import { go, href } from "../lib/route";
 import { drillKeys, pct, shuffle } from "../lib/util";
@@ -10,11 +10,11 @@ import { CodeBlock } from "../components/Markdown";
 import { DomainFilter, K, KeyLegend } from "../components/DrillFrame";
 import { Button, domainStyle, DomainTag, ExamStylePill, Meter, PageHeader } from "../components/ui";
 
-const questions = bank as DumpQ[];
+const questions = bank as PaperQ[];
 
-function buildMock(): DumpQ[] {
+function buildMock(): PaperQ[] {
   const usedGroups = new Set<number>();
-  const picks: DumpQ[] = [];
+  const picks: PaperQ[] = [];
   for (const d of domains) {
     let need = MOCK_PLAN[d.n] ?? 0;
     for (const q of shuffle(questions.filter((x) => x.domain === d.n))) {
@@ -28,7 +28,7 @@ function buildMock(): DumpQ[] {
   return shuffle(picks);
 }
 
-function Prompt({ q }: { q: DumpQ }) {
+function Prompt({ q }: { q: PaperQ }) {
   return (
     <div className="ui space-y-3 text-[18px] leading-relaxed text-ink">
       {q.prompt.map((b, i) =>
@@ -52,7 +52,7 @@ function Prompt({ q }: { q: DumpQ }) {
   );
 }
 
-function Choices({ q, answer, onChange, revealed }: { q: DumpQ; answer?: DumpAnswer; onChange: (a: DumpAnswer) => void; revealed: boolean }) {
+function Choices({ q, answer, onChange, revealed }: { q: PaperQ; answer?: PaperAnswer; onChange: (a: PaperAnswer) => void; revealed: boolean }) {
   const choice = answer && "choice" in answer ? answer.choice : [];
   const need = (q.options ?? []).filter((o) => o.correct).length;
   const toggle = (k: number) => {
@@ -99,7 +99,7 @@ function Choices({ q, answer, onChange, revealed }: { q: DumpQ; answer?: DumpAns
   );
 }
 
-function DragDrop({ q, answer, onChange, revealed }: { q: DumpQ; answer?: DumpAnswer; onChange: (a: DumpAnswer) => void; revealed: boolean }) {
+function DragDrop({ q, answer, onChange, revealed }: { q: PaperQ; answer?: PaperAnswer; onChange: (a: PaperAnswer) => void; revealed: boolean }) {
   const placed = answer && "placed" in answer ? answer.placed : {};
   const [selected, setSelected] = useState<string | null>(null);
   const [drag, setDrag] = useState<string | null>(null);
@@ -189,16 +189,16 @@ function DragDrop({ q, answer, onChange, revealed }: { q: DumpQ; answer?: DumpAn
   );
 }
 
-function Session({ list, mode, title, onExit }: { list: DumpQ[]; mode: "practice" | "mock"; title: string; onExit: () => void }) {
+function Session({ list, mode, title, onExit }: { list: PaperQ[]; mode: "practice" | "mock"; title: string; onExit: () => void }) {
   const [idx, setIdx] = useState(0);
-  const [answers, setAnswers] = useState<Record<number, DumpAnswer>>({});
+  const [answers, setAnswers] = useState<Record<number, PaperAnswer>>({});
   const [checked, setChecked] = useState<Record<number, boolean>>({});
   const [finished, setFinished] = useState(false);
   const q = list[idx];
   const revealed = mode === "practice" ? !!checked[q.id] : finished;
   const ready = isAnswered(q, answers[q.id]);
 
-  const setAnswer = (a: DumpAnswer) => setAnswers((s) => ({ ...s, [q.id]: a }));
+  const setAnswer = (a: PaperAnswer) => setAnswers((s) => ({ ...s, [q.id]: a }));
   const step = (d: number) => setIdx((i) => Math.max(0, Math.min(list.length - 1, i + d)));
   const check = () => {
     if (!ready || checked[q.id]) return;
@@ -246,11 +246,11 @@ function Session({ list, mode, title, onExit }: { list: DumpQ[]; mode: "practice
     <div className="mx-auto max-w-[1040px] px-5 pt-14 sm:px-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="font-mono text-[13px] text-teal-ink">Practice dumps · {mode === "mock" ? "mock exam" : "practice"}</div>
+          <div className="font-mono text-[13px] text-teal-ink">Practice papers · {mode === "mock" ? "mock exam" : "practice"}</div>
           <h1 className="display mt-2 text-[36px] text-ink">{title}</h1>
         </div>
         <Button variant="ghost" onClick={onExit}>
-          <ArrowLeft size={14} /> All dumps
+          <ArrowLeft size={14} /> All papers
         </Button>
       </div>
 
@@ -373,16 +373,16 @@ function Session({ list, mode, title, onExit }: { list: DumpQ[]; mode: "practice
   );
 }
 
-export function Dumps({ domain }: { domain: number }) {
+export function PracticePapers({ domain }: { domain: number }) {
   const results = useApp((s) => s.results);
-  const [session, setSessionState] = useState<{ id: number; list: DumpQ[]; mode: "practice" | "mock"; title: string } | null>(null);
-  const setSession = (s: { list: DumpQ[]; mode: "practice" | "mock"; title: string }) => setSessionState({ ...s, id: Date.now() });
+  const [session, setSessionState] = useState<{ id: number; list: PaperQ[]; mode: "practice" | "mock"; title: string } | null>(null);
+  const setSession = (s: { list: PaperQ[]; mode: "practice" | "mock"; title: string }) => setSessionState({ ...s, id: Date.now() });
   const [practiceDomain, setPracticeDomain] = useState(domain || 0);
 
   useEffect(() => {
     const reset = () => setSessionState(null);
-    window.addEventListener("dumps:home", reset);
-    return () => window.removeEventListener("dumps:home", reset);
+    window.addEventListener("papers:home", reset);
+    return () => window.removeEventListener("papers:home", reset);
   }, []);
 
   const stats = useMemo(() => {
@@ -398,7 +398,7 @@ export function Dumps({ domain }: { domain: number }) {
     return { per, tried, right, missed };
   }, [results]);
 
-  if (session) return <Session key={session.id} list={session.list} mode={session.mode} title={session.title} onExit={() => (setSessionState(null), go("dumps"))} />;
+  if (session) return <Session key={session.id} list={session.list} mode={session.mode} title={session.title} onExit={() => (setSessionState(null), go("practice-papers"))} />;
 
   const startPractice = () => {
     const list = shuffle(questions.filter((q) => !practiceDomain || q.domain === practiceDomain));
@@ -408,8 +408,8 @@ export function Dumps({ domain }: { domain: number }) {
   return (
     <div className="mx-auto max-w-[1040px] px-5 pt-14 sm:px-8">
       <PageHeader
-        kicker="Practice dumps"
-        title="Practice dumps"
+        kicker="Practice papers"
+        title="Practice papers"
         description={`${questions.length} practice-bank questions: single and multi-select, drag and drop, and exhibit questions, with answers checked against the notes.`}
         actions={<ExamStylePill />}
       />
@@ -463,7 +463,7 @@ export function Dumps({ domain }: { domain: number }) {
       <ul className="card divide-y divide-hair">
         {stats.per.map(({ d, total, tried, right }) => (
           <li key={d.n} style={domainStyle(d.n)}>
-            <a href={href("dumps", { domain: d.n })} onClick={(e) => (e.preventDefault(), setPracticeDomain(d.n), setSession({ list: shuffle(questions.filter((q) => q.domain === d.n)), mode: "practice", title: `Domain ${d.n}: ${d.name}` }))} className="group grid items-center gap-x-6 gap-y-2 px-5 py-4 sm:grid-cols-[1fr_200px_auto]">
+            <a href={href("practice-papers", { domain: d.n })} onClick={(e) => (e.preventDefault(), setPracticeDomain(d.n), setSession({ list: shuffle(questions.filter((q) => q.domain === d.n)), mode: "practice", title: `Domain ${d.n}: ${d.name}` }))} className="group grid items-center gap-x-6 gap-y-2 px-5 py-4 sm:grid-cols-[1fr_200px_auto]">
               <span className="text-[15px] text-ink">
                 <span className="dc-text mr-3 font-mono text-[13px]">0{d.n}</span>
                 {d.name}

@@ -58,16 +58,16 @@ for (const e of exhibits) {
     console.error(`${e.id}: correct index out of range`);
   }
 }
-const dumps = JSON.parse(fs.readFileSync(new URL("../src/data/dumps.json", import.meta.url), "utf8")) as { id: number; type: string; options?: { correct: boolean }[]; targets?: unknown[] }[];
-for (const q of dumps) {
+const papers = JSON.parse(fs.readFileSync(new URL("../src/data/practice-papers.json", import.meta.url), "utf8")) as { id: number; type: string; options?: { correct: boolean }[]; targets?: unknown[] }[];
+for (const q of papers) {
   const n = (q.options ?? []).filter((o) => o.correct).length;
   const ok = q.type === "dnd" ? !!q.targets?.length : q.type === "single" ? n === 1 : n >= 2;
   if (!ok) {
     failed = true;
-    console.error(`Dump Q${q.id}: invalid answer key for a ${q.type} question`);
+    console.error(`Practice paper Q${q.id}: invalid answer key for a ${q.type} question`);
   }
 }
-console.log(`Drill data: ${fillBlanks.length} fill-in-the-blank, ${exhibits.length} exhibits, ${dumps.length} practice dumps; all references resolve.`);
+console.log(`Drill data: ${fillBlanks.length} fill-in-the-blank, ${exhibits.length} exhibits, ${papers.length} practice papers; all references resolve.`);
 
 const weightSum = data.domains.reduce((a, d) => a + d.weight, 0);
 if (weightSum !== 100) {
