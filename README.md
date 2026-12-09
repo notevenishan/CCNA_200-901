@@ -4,10 +4,9 @@ Concise, domain-wise study notes for the Cisco CCNA Automation exam, plus an int
 
 **[Open the study portal →](https://wwwin-github.cisco.com/pages/ikataria/CCNA_200-901/)**
 
-These notes are built from three sources:
+These notes are built from sources:
 
 - The official exam topics, [200-901 CCNAAUTO v1.1](https://learningnetwork.cisco.com/s/ccnaauto-exam-topics).
-- The Cisco U. learning path [Developing Applications and Automating Workflows Using Cisco Platforms](https://u.cisco.com/paths/developing-applications-automating-workflows-using-cisco-platforms-10). It needs a login, so the notes follow the official topic list, which is what the path covers.
 - The 324-question practice bank in [ikataria/ccna-200-901-practice](https://wwwin-github.cisco.com/ikataria/ccna-200-901-practice). Only the main bank was used, not the video set.
 
 Each domain file has the same layout:
