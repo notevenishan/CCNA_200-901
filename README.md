@@ -7,7 +7,7 @@
 
 **Compass** is a free, open study kit for the Cisco CCNA Automation exam (200-901 CCNAAUTO v1.1, formerly DevNet Associate): concise domain-wise notes, and an interactive study portal generated from them, with a chapter reader, exam-style drills, practice papers with a mock exam, and a last-day cram sheet.
 
-<a href="https://wwwin-github.cisco.com/pages/ikataria/CCNA_200-901/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/open-portal-dark.svg"><img src="docs/open-portal-light.svg" alt="Open the study portal" height="44"></picture></a>
+<a href="https://notevenishan.github.io/CCNA_200-901/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/open-portal-dark.svg"><img src="docs/open-portal-light.svg" alt="Open the study portal" height="44"></picture></a>
 
 ## Highlights
 
@@ -84,7 +84,7 @@ The exam now uses the new product names, but most practice questions and docs st
 Requires Node.js 22 or later.
 
 ```bash
-git clone https://wwwin-github.cisco.com/ikataria/CCNA_200-901.git
+git clone https://github.com/notevenishan/CCNA_200-901.git
 cd CCNA_200-901/portal
 npm install
 npm run dev      # http://localhost:5173
@@ -106,7 +106,7 @@ The build fails if any heading, code block, table row or list item in the notes 
 ## Sources
 
 - Cisco: [200-901 CCNAAUTO v1.1 exam topics](https://learningnetwork.cisco.com/s/ccnaauto-exam-topics) and the DevNet documentation for each platform.
-- The 324-question main practice bank in [ikataria/ccna-200-901-practice](https://wwwin-github.cisco.com/ikataria/ccna-200-901-practice) (the video set is not included). Answer keys the notes identify as wrong are corrected.
+- A 324-question practice bank (the main bank only, not the video set). Answer keys the notes identify as wrong are corrected.
 
 ## Disclaimer
 
@@ -114,4 +114,4 @@ This is an independent study resource. It is not affiliated with, endorsed by or
 
 ## Author
 
-Made by **Ishan Kataria**. Sister project: [CCNA 200-301 v2.0 study portal](https://wwwin-github.cisco.com/ikataria/CCNA_200-301).
+Made by **Ishan Kataria**. Sister project: [CCNA 200-301 v2.0 study portal](https://github.com/notevenishan/CCNA_200-301).
