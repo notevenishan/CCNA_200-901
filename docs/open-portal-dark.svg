@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="44" viewBox="0 0 248 44" role="img" aria-label="Open the study portal">
+  <rect width="248" height="44" rx="7" fill="#e6f4ff"/>
+  <text x="22" y="27.5" fill="#030710" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="-0.1" textLength="182" lengthAdjust="spacingAndGlyphs">Open the study portal</text>
+  <path d="M213 22h12m-5-5 5 5-5 5" fill="none" stroke="#030710" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

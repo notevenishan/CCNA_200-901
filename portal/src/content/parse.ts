@@ -162,6 +162,9 @@ function convertInline(tokens: Token[] | undefined, where: string): Inline[] {
       case "br":
         out.push({ t: "br" });
         break;
+      case "image":
+        // the portal renders no images (README badges are for GitHub only)
+        break;
       default:
         throw new ContentError(`Unsupported inline token "${tok.type}" in ${where}`);
     }
@@ -218,6 +221,9 @@ function convertBlocks(tokens: Token[], where: string, idPrefix: string): Block[
         break;
       case "hr":
         out.push({ t: "hr" });
+        break;
+      case "html":
+        // the README's GitHub-only button markup
         break;
       default:
         throw new ContentError(`Unsupported block token "${tok.type}" in ${where}`);
